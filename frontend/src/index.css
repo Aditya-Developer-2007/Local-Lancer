@@ -1,0 +1,59 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-dark-950 text-gray-100 antialiased;
+  }
+}
+
+/* Premium Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-dark-900;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-gray-700 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-gray-600;
+}
+
+/* Clean Glassmorphism */
+.glass-card {
+  @apply bg-dark-900/60 backdrop-blur-xl border border-gray-800/50 shadow-soft;
+}
+
+.glass-card-hover {
+  @apply glass-card transition-all duration-300 hover:border-gray-700/50 hover:shadow-premium;
+}
+
+/* Premium Button */
+.btn-primary {
+  @apply bg-primary-600 hover:bg-primary-700 text-white font-medium px-6 py-2.5 rounded-lg transition-all duration-200 shadow-soft hover:shadow-premium;
+}
+
+/* Smooth Transitions */
+.smooth {
+  @apply transition-all duration-300 ease-out;
+}
+
+/* Focus Styles */
+input:focus, textarea:focus, select:focus {
+  @apply outline-none ring-2 ring-primary-500/20 border-primary-500;
+}
+
+/* Clean Grid Background */
+.grid-background {
+  background-image: 
+    linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
