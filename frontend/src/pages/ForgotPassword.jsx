@@ -101,7 +101,7 @@ const ForgotPassword = () => {
                   required
                   value={resetCode}
                   onChange={(e) => setResetCode(e.target.value)}
-                  className="w-full bg-dark-800 border border-gray-700 text-white px-4 py-3 rounded-lg text-sm smooth focus:border-primary-500 text-center text-lg font-mono tracking-widest"
+                  className="w-full bg-dark-800 border border-gray-700 text-white px-4 py-3 rounded-lg smooth focus:border-primary-500 text-center text-lg font-mono tracking-widest"
                   placeholder="000000"
                   maxLength={6}
                 />
