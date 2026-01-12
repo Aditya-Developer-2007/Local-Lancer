@@ -1,6 +1,5 @@
 const mongoose = require('mongoose');
 
-// Define the Job Schema
 const jobSchema = new mongoose.Schema({
   title: {
     type: String,
@@ -32,7 +31,7 @@ const jobSchema = new mongoose.Schema({
   },
   postedBy: {
     type: mongoose.Schema.Types.ObjectId,
-    ref: 'User', // Reference to the User who posted this job
+    ref: 'User', 
     required: true
   },
   location: {

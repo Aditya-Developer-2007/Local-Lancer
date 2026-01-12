@@ -58,8 +58,9 @@ const Signup = ({ onLogin }) => {
       <div className="w-full max-w-2xl">
         {/* Logo */}
         <div className="text-center mb-8">
-          <div className="w-12 h-12 bg-primary-600 rounded-xl flex items-center justify-center mx-auto mb-4">
-            <Briefcase className="text-white" size={24} />
+          <div className="w-12 h-12 bg-white rounded-xl flex items-center justify-center mx-auto mb-4">
+            {/* <Briefcase className="text-white" size={24} /> */}
+             <img src="/public/logo.png" alt="logo" className='w-8'/>
           </div>
           <h1 className="text-2xl font-bold text-white mb-2">Create your account</h1>
           <p className="text-gray-400">Join LocalLancer and start earning</p>

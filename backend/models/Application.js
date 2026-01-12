@@ -1,15 +1,14 @@
 const mongoose = require('mongoose');
 
-// Define the Application Schema
 const applicationSchema = new mongoose.Schema({
   job: {
     type: mongoose.Schema.Types.ObjectId,
-    ref: 'Job', // Reference to the Job
+    ref: 'Job', 
     required: true
   },
   applicant: {
     type: mongoose.Schema.Types.ObjectId,
-    ref: 'User', // Reference to the Student who applied
+    ref: 'User', 
     required: true
   },
   proposal: {
@@ -28,7 +27,6 @@ const applicationSchema = new mongoose.Schema({
   }
 });
 
-// Ensure a student can only apply once to a specific job
 applicationSchema.index({ job: 1, applicant: 1 }, { unique: true });
 
 module.exports = mongoose.model('Application', applicationSchema);

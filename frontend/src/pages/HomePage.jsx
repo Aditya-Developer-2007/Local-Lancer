@@ -14,7 +14,6 @@ const HomePage = () => {
 
   return (
     <div className="min-h-screen bg-dark-950 grid-background">
-      {/* Navigation */}
       <nav className="fixed top-0 left-0 right-0 z-50 glass-card border-b border-gray-800/50">
         <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
           <motion.div 
@@ -22,8 +21,8 @@ const HomePage = () => {
             animate={{ opacity: 1, x: 0 }}
             className="flex items-center gap-2.5"
           >
-            <div className="w-9 h-9 bg-primary-600 rounded-lg flex items-center justify-center">
-              <Briefcase className="text-white" size={20} />
+            <div className="w-10 h-10 bg-white rounded-lg flex items-center justify-center">
+              <img src="/public/logo.png" alt="logo" className='w-8'/>
             </div>
             <span className="text-white text-lg font-semibold">LocalLancer</span>
           </motion.div>
@@ -49,7 +48,7 @@ const HomePage = () => {
         </div>
       </nav>
 
-      {/* Hero Section */}
+      
       <section className="pt-32 pb-20 px-6">
         <div className="max-w-7xl mx-auto">
           <div className="max-w-3xl mx-auto text-center">
@@ -66,7 +65,7 @@ const HomePage = () => {
               <h1 className="text-5xl md:text-7xl font-bold text-white mb-6 leading-tight">
                 Find Talent.
                 <br />
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary-400 to-primary-600">
+                <span className="">
                   Earn Money.
                 </span>
               </h1>
@@ -112,7 +111,6 @@ const HomePage = () => {
         </div>
       </section>
 
-      {/* Features Section */}
       <section className="py-20 px-6">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-16">
@@ -148,7 +146,6 @@ const HomePage = () => {
         </div>
       </section>
 
-      {/* Stats Section */}
       <section className="py-20 px-6">
         <div className="max-w-5xl mx-auto">
           <div className="glass-card rounded-2xl p-12">
@@ -176,7 +173,6 @@ const HomePage = () => {
         </div>
       </section>
 
-      {/* CTA Section */}
       <section className="py-20 px-6">
         <div className="max-w-4xl mx-auto">
           <div className="glass-card rounded-2xl p-12 text-center">
@@ -196,7 +192,6 @@ const HomePage = () => {
         </div>
       </section>
 
-      {/* Footer */}
       <footer className="border-t border-gray-800/50 py-8 px-6">
         <div className="max-w-7xl mx-auto text-center text-gray-500 text-sm">
           © 2026 LocalLancer. All rights reserved.

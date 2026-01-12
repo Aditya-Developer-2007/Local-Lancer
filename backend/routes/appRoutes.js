@@ -6,23 +6,19 @@ const authMiddleware = require('../middleware/authMiddleware');
 
 const router = express.Router();
 
-// SUBMIT APPLICATION - Students can apply to jobs
 router.post('/', authMiddleware, async (req, res) => {
   try {
-    // Only students can apply
     if (req.user.role !== 'student') {
       return res.status(403).json({ message: 'Only students can apply to jobs' });
     }
 
     const { jobId, proposal } = req.body;
 
-    // Check if job exists
     const job = await Job.findById(jobId);
     if (!job) {
       return res.status(404).json({ message: 'Job not found' });
     }
 
-    // Check if student already applied
     const existingApp = await Application.findOne({
       job: jobId,
       applicant: req.user._id
@@ -32,7 +28,6 @@ router.post('/', authMiddleware, async (req, res) => {
       return res.status(400).json({ message: 'You have already applied to this job' });
     }
 
-    // Create application
     const application = new Application({
       job: jobId,
       applicant: req.user._id,
@@ -41,11 +36,9 @@ router.post('/', authMiddleware, async (req, res) => {
 
     await application.save();
 
-    // Update job's applicant count
     job.applicantsCount += 1;
     await job.save();
 
-    // Create notification for job poster
     await Notification.create({
       user: job.postedBy,
       type: 'application',
@@ -64,7 +57,6 @@ router.post('/', authMiddleware, async (req, res) => {
   }
 });
 
-// GET MY APPLICATIONS - Students can see their applications
 router.get('/my', authMiddleware, async (req, res) => {
   try {
     if (req.user.role !== 'student') {
@@ -82,7 +74,6 @@ router.get('/my', authMiddleware, async (req, res) => {
   }
 });
 
-// GET APPLICATIONS FOR A JOB - Shopkeeper can see applicants for their job
 router.get('/job/:jobId', authMiddleware, async (req, res) => {
   try {
     if (req.user.role !== 'shopkeeper') {
@@ -95,7 +86,6 @@ router.get('/job/:jobId', authMiddleware, async (req, res) => {
       return res.status(404).json({ message: 'Job not found' });
     }
 
-    // Ensure the shopkeeper owns this job
     if (job.postedBy.toString() !== req.user._id.toString()) {
       return res.status(403).json({ message: 'You can only view applicants for your own jobs' });
     }
@@ -111,14 +101,13 @@ router.get('/job/:jobId', authMiddleware, async (req, res) => {
   }
 });
 
-// UPDATE APPLICATION STATUS - Shopkeeper accepts/rejects an application
 router.patch('/:id/status', authMiddleware, async (req, res) => {
   try {
     if (req.user.role !== 'shopkeeper') {
       return res.status(403).json({ message: 'Only shopkeepers can update application status' });
     }
 
-    const { status } = req.body; // 'accepted' or 'rejected'
+    const { status } = req.body; 
     
     const application = await Application.findById(req.params.id).populate('job');
     
@@ -126,7 +115,6 @@ router.patch('/:id/status', authMiddleware, async (req, res) => {
       return res.status(404).json({ message: 'Application not found' });
     }
 
-    // Verify the shopkeeper owns the job this application is for
     if (application.job.postedBy.toString() !== req.user._id.toString()) {
       return res.status(403).json({ message: 'You can only update applications for your own jobs' });
     }
@@ -134,13 +122,11 @@ router.patch('/:id/status', authMiddleware, async (req, res) => {
     application.status = status;
     await application.save();
 
-    // If accepted, you might want to update the job status to 'in-progress'
     if (status === 'accepted') {
       application.job.status = 'in-progress';
       await application.job.save();
     }
 
-    // Create notification for student
     await Notification.create({
       user: application.applicant._id,
       type: status,

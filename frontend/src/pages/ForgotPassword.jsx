@@ -7,7 +7,7 @@ import { showToast } from '../components/Toast';
 
 const ForgotPassword = () => {
   const navigate = useNavigate();
-  const [step, setStep] = useState(1); // 1: email, 2: code & new password
+  const [step, setStep] = useState(1);
   const [email, setEmail] = useState('');
   const [resetCode, setResetCode] = useState('');
   const [newPassword, setNewPassword] = useState('');
@@ -20,7 +20,6 @@ const ForgotPassword = () => {
     try {
       const response = await axios.post('/api/auth/forgot-password', { email });
       showToast('Reset code sent! Check the response below.', 'success');
-      // In development, the code is returned in response
       if (response.data.resetCode) {
         showToast(`Your reset code is: ${response.data.resetCode}`, 'info');
       }
@@ -54,10 +53,9 @@ const ForgotPassword = () => {
   return (
     <div className="min-h-screen bg-dark-950 grid-background flex items-center justify-center p-6">
       <div className="w-full max-w-md">
-        {/* Logo */}
         <div className="text-center mb-8">
-          <div className="w-12 h-12 bg-primary-600 rounded-xl flex items-center justify-center mx-auto mb-4">
-            <Briefcase className="text-white" size={24} />
+          <div className="w-12 h-12 bg-white rounded-xl flex items-center justify-center mx-auto mb-4">
+            <img src="/public/logo.png" alt="logo" className='w-8'/>
           </div>
           <h1 className="text-2xl font-bold text-white mb-2">
             {step === 1 ? 'Forgot Password?' : 'Reset Password'}
@@ -67,10 +65,8 @@ const ForgotPassword = () => {
           </p>
         </div>
 
-        {/* Form */}
         <div className="glass-card p-8 rounded-2xl">
           {step === 1 ? (
-            // Step 1: Enter Email
             <form onSubmit={handleSendCode} className="space-y-5">
               <div>
                 <label className="block text-sm font-medium text-gray-300 mb-2">Email</label>
@@ -97,7 +93,6 @@ const ForgotPassword = () => {
               </button>
             </form>
           ) : (
-            // Step 2: Enter Code & New Password
             <form onSubmit={handleResetPassword} className="space-y-5">
               <div>
                 <label className="block text-sm font-medium text-gray-300 mb-2">Reset Code</label>

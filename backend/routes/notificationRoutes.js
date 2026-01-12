@@ -4,7 +4,6 @@ const authMiddleware = require('../middleware/authMiddleware');
 
 const router = express.Router();
 
-// Get all notifications for current user
 router.get('/', authMiddleware, async (req, res) => {
   try {
     const notifications = await Notification.find({ user: req.user._id })
@@ -22,7 +21,6 @@ router.get('/', authMiddleware, async (req, res) => {
   }
 });
 
-// Mark notification as read
 router.patch('/:id/read', authMiddleware, async (req, res) => {
   try {
     const notification = await Notification.findOneAndUpdate(
@@ -41,7 +39,6 @@ router.patch('/:id/read', authMiddleware, async (req, res) => {
   }
 });
 
-// Mark all notifications as read
 router.patch('/read-all', authMiddleware, async (req, res) => {
   try {
     await Notification.updateMany(
@@ -55,7 +52,6 @@ router.patch('/read-all', authMiddleware, async (req, res) => {
   }
 });
 
-// Delete notification
 router.delete('/:id', authMiddleware, async (req, res) => {
   try {
     const notification = await Notification.findOneAndDelete({

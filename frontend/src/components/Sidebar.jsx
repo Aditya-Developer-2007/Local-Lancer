@@ -49,8 +49,9 @@ const Sidebar = ({ user, onLogout }) => {
       <div className="mb-8">
         <div className="flex items-center justify-between gap-2.5 mb-6">
           <div className="flex items-center gap-2.5">
-            <div className="w-9 h-9 bg-primary-600 rounded-lg flex items-center justify-center">
-              <Briefcase className="text-white" size={20} />
+            <div className="w-12 h-12 bg-white rounded-lg flex items-center justify-center">
+              {/* <Briefcase className="text-white" size={20} /> */}
+               <img src="/public/logo.png" alt="logo" className='w-8'/>
             </div>
             <span className="text-white text-lg font-semibold">LocalLancer</span>
           </div>

@@ -5,10 +5,10 @@ const authMiddleware = require('../middleware/authMiddleware');
 
 const router = express.Router();
 
-// CREATE JOB - Shopkeepers can post new jobs
+
 router.post('/', authMiddleware, async (req, res) => {
   try {
-    // Only shopkeepers can post jobs
+  
     if (req.user.role !== 'shopkeeper') {
       return res.status(403).json({ message: 'Only shopkeepers can post jobs' });
     }
@@ -37,12 +37,12 @@ router.post('/', authMiddleware, async (req, res) => {
   }
 });
 
-// GET ALL JOBS - Fetch all available jobs (with filtering)
+
 router.get('/', authMiddleware, async (req, res) => {
   try {
     const { category, search } = req.query;
     
-    // Build query filter
+  
     let filter = { status: 'open' };
     
     if (category && category !== 'all') {
@@ -51,14 +51,14 @@ router.get('/', authMiddleware, async (req, res) => {
     
     if (search) {
       filter.$or = [
-        { title: { $regex: search, $options: 'i' } }, // Case-insensitive search
+        { title: { $regex: search, $options: 'i' } }, 
         { description: { $regex: search, $options: 'i' } }
       ];
     }
 
     const jobs = await Job.find(filter)
       .populate('postedBy', 'name email location')
-      .sort({ createdAt: -1 }); // Newest first
+      .sort({ createdAt: -1 }); 
 
     res.json({ jobs });
 
@@ -67,7 +67,6 @@ router.get('/', authMiddleware, async (req, res) => {
   }
 });
 
-// GET SINGLE JOB - Fetch details of a specific job
 router.get('/:id', authMiddleware, async (req, res) => {
   try {
     const job = await Job.findById(req.params.id)
@@ -84,7 +83,6 @@ router.get('/:id', authMiddleware, async (req, res) => {
   }
 });
 
-// GET MY POSTED JOBS - Shopkeeper can see their own posted jobs
 router.get('/my/posted', authMiddleware, async (req, res) => {
   try {
     if (req.user.role !== 'shopkeeper') {
@@ -101,7 +99,6 @@ router.get('/my/posted', authMiddleware, async (req, res) => {
   }
 });
 
-// UPDATE JOB STATUS - Shopkeeper can update job status
 router.patch('/:id/status', authMiddleware, async (req, res) => {
   try {
     const { status } = req.body;
@@ -112,7 +109,6 @@ router.patch('/:id/status', authMiddleware, async (req, res) => {
       return res.status(404).json({ message: 'Job not found' });
     }
 
-    // Check if the user is the owner of this job
     if (job.postedBy.toString() !== req.user._id.toString()) {
       return res.status(403).json({ message: 'You can only update your own jobs' });
     }
@@ -127,7 +123,6 @@ router.patch('/:id/status', authMiddleware, async (req, res) => {
   }
 });
 
-// DELETE JOB - Shopkeeper can delete their own job
 router.delete('/:id', authMiddleware, async (req, res) => {
   try {
     const job = await Job.findById(req.params.id);
@@ -141,7 +136,7 @@ router.delete('/:id', authMiddleware, async (req, res) => {
     }
 
     await Job.findByIdAndDelete(req.params.id);
-    await Application.deleteMany({ job: req.params.id }); // Also delete all applications
+    await Application.deleteMany({ job: req.params.id }); 
 
     res.json({ message: 'Job deleted successfully' });
 
